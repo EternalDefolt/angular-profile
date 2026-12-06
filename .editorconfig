@@ -1,4 +1,4 @@
-# Editor configuration, see https://editorconfig.org
+# настройки редактора, чтобы отступы были одинаковые
 root = true
 
 [*]

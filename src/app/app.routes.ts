@@ -1,3 +1,5 @@
+// маршруты: профиль и редактирование
+
 import { Routes } from '@angular/router';
 import { ProfileEditComponent } from './components/profile-edit/profile-edit.component';
 import { ProfileViewComponent } from './components/profile-view/profile-view.component';

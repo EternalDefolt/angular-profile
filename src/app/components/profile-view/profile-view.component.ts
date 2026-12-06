@@ -1,3 +1,5 @@
+// страница профиля: карточка и кнопка темы
+
 import { NgClass } from '@angular/common';
 import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';

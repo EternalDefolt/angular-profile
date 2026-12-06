@@ -1,5 +1,5 @@
 {
-  // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+  // как запускать и отлаживать
   "version": "0.2.0",
   "configurations": [
     {

@@ -1,3 +1,5 @@
+// список навыков, умеет показывать и удалять
+
 import { Component, input, output } from '@angular/core';
 
 @Component({

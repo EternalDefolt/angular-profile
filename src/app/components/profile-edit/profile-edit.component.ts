@@ -1,3 +1,5 @@
+// форма редактирования: проверяем поля и сохраняем
+
 import { NgClass } from '@angular/common';
 import { Component, computed, inject } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';

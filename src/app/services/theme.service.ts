@@ -1,3 +1,5 @@
+// светлая или тёмная тема, выбор запоминаем в localStorage
+
 import { Injectable, effect, signal } from '@angular/core';
 
 export type Theme = 'light' | 'dark';
@@ -18,7 +20,6 @@ export class ThemeService {
       try {
         localStorage.setItem(STORAGE_KEY, theme);
       } catch {
-        // Storage can be unavailable in private mode, the theme still works for the session.
       }
     });
   }

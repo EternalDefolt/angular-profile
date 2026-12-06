@@ -1,3 +1,5 @@
+// храним профиль в сигнале и обновляем его из формы
+
 import { Injectable, signal } from '@angular/core';
 import { MOCK_PROFILE } from '../data/mock-profile';
 import { Profile } from '../models/profile.model';
