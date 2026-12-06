@@ -1,0 +1,112 @@
+<div class="page">
+  <header class="topbar">
+    <a class="brand" routerLink="/profile">Личный кабинет</a>
+
+    <button
+      type="button"
+      class="theme-button"
+      [ngClass]="isDark() ? 'dark' : 'light'"
+      (click)="themeService.toggle()"
+    >
+      {{ isDark() ? 'Светлая тема' : 'Тёмная тема' }}
+    </button>
+  </header>
+
+  <main class="card">
+    <h1>Редактирование профиля</h1>
+
+    <form #form="ngForm" (ngSubmit)="save(form)" novalidate>
+      <div class="field">
+        <label for="name">Имя</label>
+        <input
+          id="name"
+          name="name"
+          type="text"
+          [(ngModel)]="name"
+          #nameCtrl="ngModel"
+          required
+          minlength="2"
+          pattern=".*\S.*"
+          maxlength="60"
+        />
+        @if ((submitted || nameCtrl.touched) && nameCtrl.errors?.['required']) {
+          <p class="error">Введите имя</p>
+        } @else if ((submitted || nameCtrl.touched) && nameCtrl.errors?.['pattern']) {
+          <p class="error">Имя не может состоять только из пробелов</p>
+        } @else if ((submitted || nameCtrl.touched) && nameCtrl.errors?.['minlength']) {
+          <p class="error">Имя должно содержать минимум 2 символа</p>
+        }
+      </div>
+
+      <div class="field">
+        <label for="age">Возраст</label>
+        <input
+          id="age"
+          name="age"
+          type="number"
+          [(ngModel)]="age"
+          #ageCtrl="ngModel"
+          required
+          min="1"
+          max="120"
+          step="1"
+        />
+        @if ((submitted || ageCtrl.touched) && ageCtrl.errors?.['required']) {
+          <p class="error">Укажите возраст</p>
+        } @else if ((submitted || ageCtrl.touched) && ageCtrl.errors?.['min']) {
+          <p class="error">Возраст должен быть не меньше 1</p>
+        } @else if ((submitted || ageCtrl.touched) && ageCtrl.errors?.['max']) {
+          <p class="error">Возраст не может быть больше 120</p>
+        }
+      </div>
+
+      <div class="field">
+        <label for="city">Город</label>
+        <input
+          id="city"
+          name="city"
+          type="text"
+          [(ngModel)]="city"
+          #cityCtrl="ngModel"
+          required
+          pattern=".*\S.*"
+          maxlength="60"
+        />
+        @if ((submitted || cityCtrl.touched) && cityCtrl.errors?.['required']) {
+          <p class="error">Укажите город</p>
+        } @else if ((submitted || cityCtrl.touched) && cityCtrl.errors?.['pattern']) {
+          <p class="error">Город не может состоять только из пробелов</p>
+        }
+      </div>
+
+      <div class="field">
+        <label>Навыки</label>
+        <app-skill-list [skills]="skills" [removable]="true" (remove)="removeSkill($event)" />
+
+        <div class="skill-add">
+          <input
+            type="text"
+            name="newSkill"
+            [(ngModel)]="newSkill"
+            maxlength="30"
+            placeholder="Новый навык"
+            aria-label="Новый навык"
+            (keydown.enter)="$event.preventDefault(); addSkill()"
+          />
+          <button type="button" class="button-secondary" [disabled]="!newSkill.trim()" (click)="addSkill()">
+            Добавить
+          </button>
+        </div>
+
+        @if (skillError) {
+          <p class="error">{{ skillError }}</p>
+        }
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="button-primary">Сохранить</button>
+        <a class="button-secondary" routerLink="/profile">Отмена</a>
+      </div>
+    </form>
+  </main>
+</div>

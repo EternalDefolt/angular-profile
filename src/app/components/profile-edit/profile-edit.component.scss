@@ -1,0 +1,63 @@
+h1 {
+  margin: 0 0 20px;
+  font-size: 24px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.field label {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.field input {
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 15px;
+}
+
+.field input:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 0;
+}
+
+.field input.ng-invalid.ng-touched {
+  border-color: var(--danger);
+}
+
+.error {
+  margin: 0;
+  color: var(--danger);
+  font-size: 13px;
+}
+
+.skill-add {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.skill-add input {
+  flex: 1;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+@media (max-width: 480px) {
+  .skill-add {
+    flex-direction: column;
+  }
+}

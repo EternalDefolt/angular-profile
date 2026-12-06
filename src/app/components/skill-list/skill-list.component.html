@@ -1,0 +1,21 @@
+@if (skills().length > 0) {
+  <ul class="skills-list">
+    @for (skill of skills(); track skill) {
+      <li class="skill">
+        <span>{{ skill }}</span>
+        @if (removable()) {
+          <button
+            type="button"
+            class="skill-remove"
+            [attr.aria-label]="'Удалить навык ' + skill"
+            (click)="remove.emit($index)"
+          >
+            &times;
+          </button>
+        }
+      </li>
+    }
+  </ul>
+} @else {
+  <p class="skills-empty">Пока нет навыков</p>
+}

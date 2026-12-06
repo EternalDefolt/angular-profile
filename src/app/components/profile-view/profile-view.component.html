@@ -1,0 +1,39 @@
+<div class="page">
+  <header class="topbar">
+    <a class="brand" routerLink="/profile">Личный кабинет</a>
+
+    <button
+      type="button"
+      class="theme-button"
+      [ngClass]="isDark() ? 'dark' : 'light'"
+      (click)="themeService.toggle()"
+    >
+      {{ isDark() ? 'Светлая тема' : 'Тёмная тема' }}
+    </button>
+  </header>
+
+  <main class="card">
+    <div class="profile-top">
+      <img
+        class="avatar"
+        [src]="profile().avatar"
+        [alt]="'Аватар ' + profile().name"
+        width="96"
+        height="96"
+      />
+
+      <div class="info">
+        <h1>{{ profile().name }}</h1>
+        <p>Возраст: {{ profile().age }}</p>
+        <p>Город: {{ profile().city }}</p>
+      </div>
+    </div>
+
+    <a class="button-primary" routerLink="/profile/edit">Редактировать</a>
+
+    <section class="skills">
+      <h2>Навыки</h2>
+      <app-skill-list [skills]="profile().skills" />
+    </section>
+  </main>
+</div>

@@ -1,0 +1,38 @@
+.skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: var(--chip);
+  font-size: 14px;
+}
+
+.skill-remove {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--danger);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.skill-remove:hover {
+  font-weight: bold;
+}
+
+.skills-empty {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
